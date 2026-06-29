@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mahoraga Adaptation Pattern",
+  "type": "object",
+  "required": ["id", "tier", "trigger_type", "confidence", "occurrences", "first_seen", "last_seen", "status"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(-[0-9]{3})?$"
+    },
+    "tier": { "enum": ["tentative", "confirmed", "locked"] },
+    "scope": { "type": "string" },
+    "trigger_type": { "enum": ["B-correction", "D-stuckloop", "F-retro", "manual"] },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "occurrences": { "type": "integer", "minimum": 1 },
+    "first_seen": { "type": "string" },
+    "last_seen": { "type": "string" },
+    "keywords": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "pattern": { "type": "string" },
+    "status": { "enum": ["active", "disputed", "archived"] },
+    "tool": { "type": "string" }
+  }
+}
